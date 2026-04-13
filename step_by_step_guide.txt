@@ -1,0 +1,121 @@
+============================================================
+  MLOps Project — Step-by-Step Guide
+  Hyperparameter Tuning with MLflow
+============================================================
+
+------------------------------------------------------------
+ STEP 1: Prerequisites
+------------------------------------------------------------
+- Python 3.8 or later must be installed.
+- A terminal (Command Prompt / PowerShell / Bash).
+- Internet connection (for installing packages).
+
+------------------------------------------------------------
+ STEP 2: Install Dependencies
+------------------------------------------------------------
+Run this command in your terminal:
+
+    pip install scikit-learn mlflow matplotlib pandas
+
+What this installs:
+  - scikit-learn  → ML models, hyperparameter tuning, metrics
+  - mlflow        → Experiment tracking and model logging
+  - matplotlib    → Plotting graphs and charts
+  - pandas        → Data handling (used internally)
+
+------------------------------------------------------------
+ STEP 3: Run the MLOps Pipeline
+------------------------------------------------------------
+Navigate to the project folder and run:
+
+    cd mlops
+    python mlops_pipeline.py
+
+What happens when you run this:
+  1. Loads the Iris dataset (150 flower samples, 3 classes).
+  2. Splits data into 80% training and 20% testing.
+  3. Runs Grid Search (24 hyperparameter combinations).
+  4. Runs Random Search (15 random combinations).
+  5. Logs every run to MLflow (parameters, metrics, model).
+  6. Identifies and prints the best model.
+  7. Generates a visualization plot in results/results.png.
+
+Expected output:
+  - Best model accuracy: ~96.67%
+  - Classification report printed in terminal
+  - Plot saved to results/results.png
+  - MLflow data saved to mlruns/ folder
+
+------------------------------------------------------------
+ STEP 4: Start the MLflow UI
+------------------------------------------------------------
+After running the pipeline, start the MLflow dashboard:
+
+    mlflow ui --backend-store-uri mlruns
+
+This starts a local web server on port 5000.
+
+------------------------------------------------------------
+ STEP 5: View Experiments in Browser
+------------------------------------------------------------
+Open your web browser and go to:
+
+    http://127.0.0.1:5000
+
+What you will see:
+  - Experiment: "iris-hyperparameter-tuning"
+  - 40 runs listed (24 grid + 15 random + 1 best summary)
+  - Click any run to see:
+      • Parameters (n_estimators, max_depth, etc.)
+      • Metrics (accuracy, precision, recall)
+      • Artifacts (saved model files)
+  - Use "Compare" button to compare multiple runs
+  - Use "Chart" view to visualize metric trends
+
+To stop the MLflow UI, press Ctrl+C in the terminal.
+
+------------------------------------------------------------
+ STEP 6: Understanding the Code
+------------------------------------------------------------
+File: mlops_pipeline.py
+
+  load_data()
+    → Loads Iris dataset, splits into train/test sets.
+
+  log_run()
+    → Evaluates a model and logs everything to MLflow:
+      parameters, metrics (accuracy, precision, recall),
+      and the serialized model artifact.
+
+  run_grid_search()
+    → Tests all 24 combinations of:
+      n_estimators: [50, 100, 200]
+      max_depth: [3, 5, 10, None]
+      min_samples_split: [2, 5]
+
+  run_random_search()
+    → Randomly samples 15 combinations from a larger space:
+      n_estimators: [25, 50, 100, 150, 200, 300]
+      max_depth: [3, 5, 7, 10, 15, None]
+      min_samples_split: [2, 3, 5, 7, 10]
+      min_samples_leaf: [1, 2, 4]
+      max_features: [sqrt, log2, None]
+
+  plot_results()
+    → Creates 3 charts:
+      1. Accuracy bar chart for all 39 runs
+      2. Best model metrics (accuracy, precision, recall)
+      3. Confusion matrix for the best model
+
+  main
+    → Orchestrates the full pipeline, prints the best
+      model summary, and saves visualizations.
+
+------------------------------------------------------------
+ QUICK REFERENCE
+------------------------------------------------------------
+  Install:  pip install scikit-learn mlflow matplotlib pandas
+  Run:      python mlops_pipeline.py
+  UI:       mlflow ui --backend-store-uri mlruns
+  Browser:  http://127.0.0.1:5000
+============================================================
